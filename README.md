@@ -45,7 +45,7 @@ Predicts where a European street-level photo was taken: 5M-param HGNetV2-B0 with
 ### GhibStyle
 Stable Diffusion 1.5 fine-tuned with rank-8 LoRA adapters on UNet attention + CLIP to learn a custom style token. Dash app with visitor-provided GPU inference.
 
-<sub>`Python` · ★ 1 · <a href="https://ghibstyle.plotly.app"><b>live demo ↗</b></a> · <a href="https://github.com/mac-edmondson/lora-style-tuning">code</a></sub>
+<sub><a href="https://ghibstyle.plotly.app"><b>live demo ↗</b></a></sub>
 
 </td>
 </tr>

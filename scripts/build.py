@@ -43,13 +43,13 @@ def http_json(url: str, data: dict | None = None, headers: dict | None = None):
         return json.load(r)
 
 
-def graphql(query: str, **variables):
+def graphql(query: str, optional: bool = False, **variables):
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set")
     out = http_json("https://api.github.com/graphql", {"query": query, "variables": variables},
                     {"Authorization": f"bearer {token}"})
-    if out.get("errors"):
+    if out.get("errors") and not (optional and all(e.get("type") == "NOT_FOUND" for e in out["errors"])):
         sys.exit(f"GraphQL error: {out['errors']}")
     return out["data"]
 
@@ -77,8 +77,10 @@ query($login: String!) {
 def fetch_repo(owner_name: str) -> dict:
     owner, name = owner_name.split("/")
     q = """query($o:String!,$n:String!){ repository(owner:$o,name:$n){
-      url stargazerCount description primaryLanguage{name color} } }"""
-    return graphql(q, o=owner, n=name)["repository"] or {}
+      url isPrivate stargazerCount description primaryLanguage{name color} } }"""
+    repo = graphql(q, optional=True, o=owner, n=name)["repository"] or {}
+    # Private (or deleted) repos: show the card, but no code link or live stats.
+    return {} if repo.get("isPrivate") else repo
 
 
 def readme_summary(owner_name: str) -> str | None:
@@ -87,7 +89,7 @@ def readme_summary(owner_name: str) -> str | None:
     q = """query($o:String!,$n:String!){ repository(owner:$o,name:$n){
       a: object(expression:"HEAD:README.md"){ ... on Blob { text } }
       b: object(expression:"HEAD:readme.md"){ ... on Blob { text } } } }"""
-    repo = graphql(q, o=owner, n=name)["repository"] or {}
+    repo = graphql(q, optional=True, o=owner, n=name)["repository"] or {}
     text = ((repo.get("a") or repo.get("b")) or {}).get("text") or ""
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     text = re.sub(r"<[^>]+>", "", text)
@@ -235,12 +237,13 @@ def featured_md() -> str:
     for f in CFG.get("featured", []):
         r = fetch_repo(f["repo"])
         lang = (r.get("primaryLanguage") or {}).get("name")
-        meta = " · ".join(x for x in [lang and f"`{lang}`", f"★ {r.get('stargazerCount', 0)}"] if x)
-        links = f'<a href="{esc(r.get("url") or "https://github.com/" + f["repo"])}">code</a>'
+        parts = [f"`{lang}`" if lang else "", f"★ {r['stargazerCount']}" if r else ""]
         if f.get("demo"):
-            links = f'<a href="{esc(f["demo"])}"><b>live demo ↗</b></a> · ' + links
+            parts.append(f'<a href="{esc(f["demo"])}"><b>live demo ↗</b></a>')
+        if r:
+            parts.append(f'<a href="{esc(r["url"])}">code</a>')
         cells.append(f'<td width="50%" valign="top">\n\n### {esc(f["title"])}\n{f["blurb"]}\n\n'
-                     f'<sub>{meta} · {links}</sub>\n\n</td>')
+                     '<sub>' + " · ".join(p for p in parts if p) + '</sub>\n\n</td>')
     rows = ["<tr>\n" + "\n".join(cells[i:i + 2]) + "\n</tr>" for i in range(0, len(cells), 2)]
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
