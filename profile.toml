@@ -1,0 +1,46 @@
+# Everything the README generator needs that can't be fetched automatically.
+# Edit this file (not README.md's auto sections) when something changes.
+
+github_user = "ai-vaibhavv"
+
+# OpenAlex author id: publications + citations are pulled from here.
+# New papers appear on the profile automatically once OpenAlex indexes them.
+openalex_author = "A5116291830"
+# DOIs to hide if OpenAlex ever attributes a paper to you by mistake.
+exclude_dois = []
+
+[header]
+name = "Vaibhav Prajapati"
+role = "M.Sc. AI & Robotics · University of Technology Nuremberg"
+tagline = "Interpretability · LLMs · Computer Vision · Signal Processing"
+
+[repos]
+# Never listed under "Recently active".
+exclude = ["ai-vaibhavv", "temp", "Test", "arena"]
+recent_count = 6
+# The language bar counts each public repo once, by its primary language.
+language_alias = { "Jupyter Notebook" = "Python" }
+ignore_languages = ["HTML", "CSS", "TeX"]
+
+# Featured projects: description is written by hand, stars/language are live.
+[[featured]]
+repo = "ai-vaibhavv/GeoLocator"
+title = "GeoLocator"
+demo = "https://geolocator.plotly.app"
+blurb = "Predicts where a European street-level photo was taken: 5M-param HGNetV2-B0 with dual geo-cells, learned gating and 1-NN retrieval. **37 km median error** across 12 countries."
+
+[[featured]]
+repo = "mac-edmondson/lora-style-tuning"
+title = "GhibStyle"
+demo = "https://ghibstyle.plotly.app"
+blurb = "Stable Diffusion 1.5 fine-tuned with rank-8 LoRA adapters on UNet attention + CLIP to learn a custom style token. Dash app with visitor-provided GPU inference."
+
+[[featured]]
+repo = "ai-vaibhavv/fedora-twilight"
+title = "fedora-twilight"
+blurb = "A dusk-coloured, update-proof GNOME setup for Fedora that recolours itself from your wallpaper."
+
+[[featured]]
+repo = "ai-vaibhavv/Threat-Intelligence-Reasoning-Agent"
+title = "Threat Intelligence Agent"
+blurb = "A LangGraph reasoning agent that answers threat-intelligence questions over a Neo4j security knowledge graph."
