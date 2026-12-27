@@ -72,7 +72,6 @@ def fetch_repo(owner_name: str) -> dict:
 def fetch_openalex():
     aid = CFG["openalex_author"]
     base = "https://api.openalex.org"
-    author = http_json(f"{base}/authors/{aid}")
     works = http_json(f"{base}/works?filter=author.id:{aid}&sort=publication_date:desc&per_page=100")
     excluded = {d.lower().removeprefix("https://doi.org/") for d in CFG.get("exclude_dois", [])}
     seen, out = set(), []
@@ -81,16 +80,16 @@ def fetch_openalex():
         key = re.sub(r"\W+", "", (w.get("title") or "").lower())
         if not key or doi in excluded or key in seen:
             continue
+        if w.get("type") == "preprint" and not CFG.get("include_preprints", False):
+            continue
         seen.add(key)
         loc = w.get("primary_location") or {}
         venue = (loc.get("source") or {}).get("display_name") or loc.get("raw_source_name") or ""
         out.append(dict(
             title=w["title"], year=w.get("publication_year"), url=w.get("doi") or w.get("id"),
             venue="arXiv preprint" if w.get("type") == "preprint" else venue,
-            authors=[a["author"]["id"] for a in w.get("authorships", [])],
         ))
-    coauthors = {a for p in out for a in p["authors"]} - {f"https://openalex.org/{aid}"}
-    return out, author.get("cited_by_count") or 0, len(coauthors)
+    return out
 
 
 # ── SVG building blocks ───────────────────────────────────────────────────────
@@ -207,24 +206,6 @@ def banner(c: dict) -> str:
     return svg(W, H, body, f'{b["name"]}: {b["eyebrow"]}', "".join(clips))
 
 
-def hero(tiles: list[tuple[str, int, str]]) -> str:
-    W, H, gap = 1200, 150, 20
-    tw = (W - gap * (len(tiles) - 1)) / len(tiles)
-    out, defs = [], []
-    for i, (name, value, sub) in enumerate(tiles):
-        col, x = ACCENTS[i % 4], i * (tw + gap)
-        defs.append(f'<linearGradient id="n{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/>'
-                    f'<stop offset="1" stop-color="{col}"/></linearGradient>')
-        out.append(f'''<g transform="translate({x:.1f},0)">
-<rect x=".5" y=".5" width="{tw - 1:.1f}" height="{H - 1}" rx="14" fill="url(#bg)" stroke="{col}" stroke-opacity=".35"/>
-{constellation(int(tw) - 46, 30, col, i)}
-<text x="{tw / 2:.1f}" y="76" text-anchor="middle" font-family="{SANS}" font-size="50" font-weight="800" fill="url(#n{i})" filter="url(#glow)">{value}</text>
-<text x="{tw / 2:.1f}" y="106" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="3" fill="{col}">{esc(name.upper())}</text>
-<text x="{tw / 2:.1f}" y="126" text-anchor="middle" font-family="{MONO}" font-size="10.5" letter-spacing="1" fill="{MUTED}">{esc(sub)}</text>
-</g>''')
-    return svg(W, H, "".join(out), ", ".join(f"{v} {n}" for n, v, _ in tiles), "".join(defs))
-
-
 def terminal(rows: list[tuple[str, str]]) -> str:
     W, H = 590, 330
     host = CFG["banner"]["name"].split()[0].lower() + "@utn"
@@ -263,7 +244,7 @@ def latest_papers(pubs: list[dict]) -> str:
 {label(28, 46, "Latest papers", CYAN)}
 {constellation(W - 60, 40, CYAN, 11)}
 {"".join(rows)}
-<text x="28" y="{H - 22}" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{DIM}">SYNCED FROM OPENALEX · CLICK FOR GOOGLE SCHOLAR ↗</text>'''
+<text x="28" y="{H - 22}" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{DIM}">ALL PAPERS ON GOOGLE SCHOLAR ↗</text>'''
     return svg(W, H, body, "Latest papers: " + "; ".join(p["title"] for p in pubs[:4]))
 
 
@@ -344,22 +325,14 @@ def main() -> None:
     for old in ASSETS.glob("*.svg"):
         old.unlink()
     user = fetch_user()
-    pubs, citations, coauthors = fetch_openalex()
+    pubs = fetch_openalex()
     repos = user["repositories"]
     cal = user["contributionsCollection"]["contributionCalendar"]
-    plural = lambda n, w: f"{n} {w}{'s' * (n != 1)}"
-    live = dict(papers=plural(len(pubs), "paper"), citations=plural(citations, "citation"),
-                repos=repos["totalCount"],
+    live = dict(repos=repos["totalCount"],
                 stars=sum(r["stargazerCount"] for r in repos["nodes"] if not r["isFork"]))
 
     write("banner", banner(CFG))
     write("divider", divider())
-    write("stats", hero([
-        ("papers", len(pubs), "indexed on openalex"),
-        ("co-authors", coauthors, "across all papers"),
-        ("repositories", repos["totalCount"], "public on github"),
-        ("contributions", cal["totalContributions"], "last 12 months"),
-    ]))
     write("whoami", terminal([(r["key"], r["value"].format(**live)) for r in CFG["whoami"]]))
     write("papers", latest_papers(pubs))
 
@@ -374,10 +347,10 @@ def main() -> None:
 
     text = README.read_text()
     text = replace_block(text, "PROJECTS", '<p align="center">\n' + "\n".join(cards) + "\n</p>")
-    text = replace_block(text, "PUBLICATIONS", f"<details>\n<summary><b>All {len(pubs)} papers</b></summary>\n\n"
+    text = replace_block(text, "PUBLICATIONS", "<details>\n<summary><b>All publications</b></summary>\n\n"
                                                f"{pubs_md(pubs)}\n\n</details>")
     README.write_text(text)
-    print(f"ok: {len(pubs)} papers, {coauthors} co-authors, {len(cards)} projects")
+    print(f"ok: {len(pubs)} papers, {len(cards)} projects")
 
 
 if __name__ == "__main__":

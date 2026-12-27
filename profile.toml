@@ -3,9 +3,9 @@
 github_user = "ai-vaibhavv"
 scholar = "https://scholar.google.com/citations?user=w2dtWegAAAAJ"
 
-# OpenAlex author id: papers, citations and co-authors are pulled from here,
-# so new papers show up on their own once OpenAlex indexes them.
+# OpenAlex author id: papers are pulled from here, so new ones show up on their own.
 openalex_author = "A5116291830"
+include_preprints = false
 # DOIs to hide if OpenAlex ever attributes a paper to you by mistake.
 exclude_dois = []
 
@@ -15,7 +15,7 @@ eyebrow = "M.Sc. AI & Robotics · UTN Nuremberg"
 # Cycled one after another in the banner prompt.
 interests = ["interpretability", "language models", "reinforcement learning"]
 
-# The `whoami` terminal panel. {papers}, {citations}, {repos} and {stars} are filled in live.
+# The `whoami` terminal panel. {repos} and {stars} are filled in live.
 [[whoami]]
 key = "role"
 value = "M.Sc. AI & Robotics, UTN Nuremberg"
@@ -28,9 +28,6 @@ value = "reinforcement learning"
 [[whoami]]
 key = "before"
 value = "B.Tech ECE, IIIT Sri City · HCI Lab"
-[[whoami]]
-key = "papers"
-value = "{papers} · {citations}"
 [[whoami]]
 key = "stack"
 value = "Python · PyTorch · Transformers · C++"

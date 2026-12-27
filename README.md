@@ -8,8 +8,6 @@
   <a href="mailto:vaibhavprajapati0101@gmail.com"><b>Email ↗</b></a>
 </p>
 
-<img src="assets/stats.svg" alt="Papers, co-authors, repositories and contributions" width="100%">
-
 </div>
 
 <img src="assets/divider.svg" alt="" width="100%">
@@ -42,14 +40,10 @@
 
 <!-- AUTO:PUBLICATIONS:START -->
 <details>
-<summary><b>All 7 papers</b></summary>
+<summary><b>All publications</b></summary>
 
 - [Adaptive agentic security knowledge graphs with temporal augmentation for cybersecurity reasoning](https://doi.org/10.1016/j.engappai.2026.116738)  
   <sub>Engineering Applications of Artificial Intelligence · 2026</sub>
-- [Does Personalization Break Trust? Open-Set Rejection Calibration Under Few-Shot On-Device Intent Adaptation](https://doi.org/10.48550/arxiv.2610.20652)  
-  <sub>arXiv preprint · 2026</sub>
-- [R-DEIM Net: An Efficient Rationale-Augmented Dual-Expert Interaction Model for Paraphrase Detection](https://doi.org/10.48550/arxiv.2609.30100)  
-  <sub>arXiv preprint · 2026</sub>
 - [SigNet-TAM: Indian Sign Language Recognition with ResNet50-BiLSTM and Temporal Attention Mechanism](https://doi.org/10.1007/978-3-032-22264-0_27)  
   <sub>Lecture Notes in Computer Science · 2026</sub>
 - [Alphanumeric Fingerspelling: A New Large-Scale Dataset and Comparative Analysis of Methods for Indian Sign Language](https://doi.org/10.1007/978-3-032-22267-1_9)  
