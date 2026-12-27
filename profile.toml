@@ -1,28 +1,55 @@
 # Everything the README generator needs that can't be fetched automatically.
 
 github_user = "ai-vaibhavv"
+scholar = "https://scholar.google.com/citations?user=w2dtWegAAAAJ"
 
-# OpenAlex author id: publications and citations are pulled from here,
+# OpenAlex author id: papers, citations and co-authors are pulled from here,
 # so new papers show up on their own once OpenAlex indexes them.
 openalex_author = "A5116291830"
 # DOIs to hide if OpenAlex ever attributes a paper to you by mistake.
 exclude_dois = []
 
-[header]
+[banner]
 name = "Vaibhav Prajapati"
-role = "M.Sc. AI & Robotics · UTN Nuremberg"
-tagline = "interpretability · language models · reinforcement learning"
+eyebrow = "M.Sc. AI & Robotics · UTN Nuremberg"
+# Cycled one after another in the banner prompt.
+interests = ["interpretability", "language models", "reinforcement learning"]
+
+# The `whoami` terminal panel. {papers}, {citations}, {repos} and {stars} are filled in live.
+[[whoami]]
+key = "role"
+value = "M.Sc. AI & Robotics, UTN Nuremberg"
+[[whoami]]
+key = "research"
+value = "interpretability · language models"
+[[whoami]]
+key = "exploring"
+value = "reinforcement learning"
+[[whoami]]
+key = "before"
+value = "B.Tech ECE, IIIT Sri City · HCI Lab"
+[[whoami]]
+key = "papers"
+value = "{papers} · {citations}"
+[[whoami]]
+key = "stack"
+value = "Python · PyTorch · Transformers · C++"
 
 # Project cards. Stars and language are live; a private repo shows no code stats.
 # The card links to the demo if there is one, otherwise to the repo.
+# art: "globe" or "paint".
 [[featured]]
 repo = "ai-vaibhavv/GeoLocator"
 title = "GeoLocator"
+tag = "VISION · GEOLOCATION"
 demo = "https://geolocator.plotly.app"
+art = "globe"
 blurb = "Guesses where in Europe a street photo was taken. 37\u00A0km median error from a 5M-parameter model."
 
 [[featured]]
 repo = "mac-edmondson/lora-style-tuning"
 title = "GhibStyle"
+tag = "DIFFUSION · LORA"
 demo = "https://ghibstyle.plotly.app"
+art = "paint"
 blurb = "Stable Diffusion 1.5 with LoRA adapters, taught one hand-painted style token."

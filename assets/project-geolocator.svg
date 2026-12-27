@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 230" width="590" height="230" role="img" aria-label="GeoLocator: Guesses where in Europe a street photo was taken. 37 km median error from a 5M-parameter model.">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d16"/><stop offset="1" stop-color="#06060a"/></linearGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+  
+</defs>
+<rect x=".5" y=".5" width="589" height="229" rx="16" fill="url(#bg)" stroke="#25253a"/>
+<circle cx="470" cy="112" r="62" fill="#22d3ee" fill-opacity=".04" stroke="#22d3ee" stroke-opacity=".6"/><ellipse cx="470" cy="112" rx="18" ry="62" fill="none" stroke="#22d3ee" stroke-opacity=".35"/><ellipse cx="470" cy="112" rx="40" ry="62" fill="none" stroke="#22d3ee" stroke-opacity=".35"/><ellipse cx="470" cy="78" rx="52" ry="7" fill="none" stroke="#22d3ee" stroke-opacity=".25"/><ellipse cx="470" cy="112" rx="62" ry="7" fill="none" stroke="#22d3ee" stroke-opacity=".25"/><ellipse cx="470" cy="146" rx="52" ry="7" fill="none" stroke="#22d3ee" stroke-opacity=".25"/>
+<circle cx="486" cy="92" r="4" fill="#a78bfa" filter="url(#glow)"/>
+<circle cx="486" cy="92" r="4" fill="none" stroke="#a78bfa"><animate attributeName="r" values="4;20" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="32" cy="40" r="4" fill="#a78bfa" filter="url(#glow)"/><text x="46" y="44" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#a78bfa">VISION · GEOLOCATION</text>
+<text x="28" y="88" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="-.5" fill="#ececf1">GeoLocator</text>
+<text x="28" y="120" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8a8aa0"><tspan x="28" dy="0">Guesses where in Europe a street photo</tspan><tspan x="28" dy="22">was taken. 37 km median error from a</tspan><tspan x="28" dy="22">5M-parameter model.</tspan></text>
+<g font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace" font-size="12" letter-spacing="1" fill="#8a8aa0"><circle cx="33" cy="197" r="5" fill="#3572A5"/><text x="44" y="201">Python</text><text x="106" y="201">★ 0</text><text x="156" y="201" fill="#22d3ee" font-weight="700">LIVE DEMO ↗</text></g>
+</svg>

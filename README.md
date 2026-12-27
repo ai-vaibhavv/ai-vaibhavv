@@ -1,25 +1,49 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Vaibhav Prajapati: M.Sc. AI & Robotics, UTN Nuremberg" src="assets/header-light.svg" width="100%">
-</picture>
+<div align="center">
 
-I look inside language models to understand how they work and how to steer them. Reinforcement learning is next.
-Before Nuremberg: B.Tech in ECE at IIIT Sri City, and research at its HCI lab.
+<img src="assets/banner.svg" alt="Vaibhav Prajapati: M.Sc. AI & Robotics, UTN Nuremberg" width="100%">
 
-**[Google Scholar](https://scholar.google.com/citations?user=w2dtWegAAAAJ)** · [LinkedIn](https://www.linkedin.com/in/ai-vaibhavv/) · [Email](mailto:vaibhavprajapati0101@gmail.com)
-
-### Work
-
-<!-- AUTO:FEATURED:START -->
 <p>
-<a href="https://geolocator.plotly.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-geolocator-dark.svg"><img alt="GeoLocator: Guesses where in Europe a street photo was taken. 37 km median error from a 5M-parameter model." src="assets/project-geolocator-light.svg" width="49%"></picture></a>
-<a href="https://ghibstyle.plotly.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ghibstyle-dark.svg"><img alt="GhibStyle: Stable Diffusion 1.5 with LoRA adapters, taught one hand-painted style token." src="assets/project-ghibstyle-light.svg" width="49%"></picture></a>
+  <a href="https://scholar.google.com/citations?user=w2dtWegAAAAJ"><b>Google Scholar ↗</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/ai-vaibhavv/"><b>LinkedIn ↗</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="mailto:vaibhavprajapati0101@gmail.com"><b>Email ↗</b></a>
 </p>
-<!-- AUTO:FEATURED:END -->
 
-### Papers
+<img src="assets/stats.svg" alt="Papers, co-authors, repositories and contributions" width="100%">
+
+</div>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+### 01 · About
+
+<p align="center">
+  <img src="assets/whoami.svg" alt="whoami" width="49%">
+  <a href="https://scholar.google.com/citations?user=w2dtWegAAAAJ"><img src="assets/papers.svg" alt="Latest papers" width="49%"></a>
+</p>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,cpp,docker,git,linux,latex" alt="Python, PyTorch, scikit-learn, C++, Docker, Git, Linux, LaTeX">
+</p>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+### 02 · Projects
+
+<!-- AUTO:PROJECTS:START -->
+<p align="center">
+  <a href="https://geolocator.plotly.app"><img src="assets/project-geolocator.svg" alt="GeoLocator: Guesses where in Europe a street photo was taken. 37 km median error from a 5M-parameter model." width="49%"></a>
+  <a href="https://ghibstyle.plotly.app"><img src="assets/project-ghibstyle.svg" alt="GhibStyle: Stable Diffusion 1.5 with LoRA adapters, taught one hand-painted style token." width="49%"></a>
+</p>
+<!-- AUTO:PROJECTS:END -->
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+### 03 · Publications
 
 <!-- AUTO:PUBLICATIONS:START -->
+<details>
+<summary><b>All 7 papers</b></summary>
+
 - [Adaptive agentic security knowledge graphs with temporal augmentation for cybersecurity reasoning](https://doi.org/10.1016/j.engappai.2026.116738)  
   <sub>Engineering Applications of Artificial Intelligence · 2026</sub>
 - [Does Personalization Break Trust? Open-Set Rejection Calibration Under Few-Shot On-Device Intent Adaptation](https://doi.org/10.48550/arxiv.2610.20652)  
@@ -34,20 +58,12 @@ Before Nuremberg: B.Tech in ECE at IIIT Sri City, and research at its HCI lab.
   <sub>International Conference on Machine Learning Technologies (ICMLT) · 2026</sub>
 - [Relating Muscle Activity and Mouse Sensitivity in FPS Game Players Using Surface EMG Signals](https://doi.org/10.1109/ibiomed62485.2024.10875806)  
   <sub>2024 5th International Conference on Biomedical Engineering (IBIOMED) · 2024</sub>
+
+</details>
 <!-- AUTO:PUBLICATIONS:END -->
 
-### Tools
+<img src="assets/divider.svg" alt="" width="100%">
 
-<img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,cpp,docker,git,linux,latex" alt="Python, PyTorch, scikit-learn, C++, Docker, Git, Linux, LaTeX">
+### 04 · Activity
 
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="Papers, citations, repos, stars and contributions" src="assets/stats-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ai-vaibhavv/ai-vaibhavv/output/snake-dark.svg">
-  <img alt="Contribution graph" src="https://raw.githubusercontent.com/ai-vaibhavv/ai-vaibhavv/output/snake.svg" width="100%">
-</picture>
+<img src="assets/contributions.svg" alt="Contribution graph for the last 12 months" width="100%">
