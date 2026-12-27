@@ -7,7 +7,6 @@ Needs a GitHub token in GITHUB_TOKEN (or GH_TOKEN).
 """
 from __future__ import annotations
 
-import datetime as dt
 import html
 import json
 import os
@@ -55,8 +54,7 @@ def graphql(query: str, optional: bool = False, **variables):
 
 def fetch_user() -> dict:
     q = """query($login: String!) { user(login: $login) {
-      contributionsCollection { contributionCalendar { totalContributions
-        weeks { contributionDays { date contributionCount } } } }
+      contributionsCollection { contributionCalendar { totalContributions } }
       repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
         totalCount nodes { isFork stargazerCount } } } }"""
     return graphql(q, login=USER)["user"]
@@ -315,49 +313,6 @@ def project_card(f: dict, repo: dict) -> str:
     return svg(W, H, body, f'{f["title"]}: {f["blurb"]}')
 
 
-def contributions(cal: dict) -> str:
-    W, H = 1200, 250
-    weeks = cal["weeks"]
-    counts = sorted(d["contributionCount"] for w in weeks for d in w["contributionDays"] if d["contributionCount"])
-    q = [counts[int(len(counts) * f)] for f in (.25, .5, .75)] if counts else [1, 2, 3]
-    ramp = ["#15151f", "#2e1065", "#5b21b6", "#8b5cf6", CYAN]
-    cell, gap = 14, 4
-    gx = (W - len(weeks) * (cell + gap)) / 2
-    gy = 92
-    cells, months, last_m = [], [], None
-    for wi, w in enumerate(weeks):
-        x = gx + wi * (cell + gap)
-        for d in w["contributionDays"]:
-            n = d["contributionCount"]
-            lvl = 0 if n == 0 else 1 + sum(n > t for t in q)
-            wd = dt.date.fromisoformat(d["date"]).isoweekday() % 7
-            glow = ' filter="url(#glow)"' if lvl == 4 else ""
-            cells.append(f'<rect x="{x:.0f}" y="{gy + wd * (cell + gap)}" width="{cell}" height="{cell}" rx="3" '
-                         f'fill="{ramp[lvl]}"{glow}/>')
-        first = dt.date.fromisoformat(w["contributionDays"][0]["date"])
-        m = first.strftime("%b")
-        # Label a month at the week holding its 1st, so partial edge months don't collide.
-        if m != last_m and not (wi == 0 and first.day > 7) and wi < len(weeks) - 2:
-            months.append(f'<text x="{x:.0f}" y="{gy - 12}">{m.upper()}</text>')
-            last_m = m
-    gw = len(weeks) * (cell + gap)
-    legend = "".join(f'<rect x="{W - 150 + i * 18}" y="{H - 36}" width="12" height="12" rx="3" fill="{c}"/>'
-                     for i, c in enumerate(ramp))
-    body = f'''{panel(W, H)}
-{label(40, 46, "Contributions · last 12 months", VIOLET)}
-<text x="{W - 40}" y="50" text-anchor="end" font-family="{SANS}" font-size="30" font-weight="800" fill="{TEXT}" filter="url(#glow)">{cal["totalContributions"]}</text>
-<g font-family="{MONO}" font-size="10" letter-spacing="1.5" fill="{DIM}">{"".join(months)}</g>
-{"".join(cells)}
-<rect x="{gx:.0f}" y="{gy - 6}" width="40" height="{7 * (cell + gap) + 8}" fill="url(#scan)" opacity=".7">
-  <animate attributeName="x" values="{gx - 40:.0f};{gx + gw:.0f}" dur="7s" repeatCount="indefinite"/></rect>
-<text x="40" y="{H - 26}" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{DIM}">SYNCED DAILY FROM GITHUB</text>
-<text x="{W - 160}" y="{H - 26}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{DIM}">LESS</text>{legend}
-<text x="{W - 54}" y="{H - 26}" font-family="{MONO}" font-size="10.5" fill="{DIM}">MORE</text>'''
-    scan = (f'<linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>'
-            f'<stop offset=".5" stop-color="{CYAN}" stop-opacity=".18"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient>')
-    return svg(W, H, body, f'{cal["totalContributions"]} contributions in the last 12 months', scan)
-
-
 def divider() -> str:
     W, H = 1200, 24
     body = f'''<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0"/>
@@ -407,7 +362,6 @@ def main() -> None:
     ]))
     write("whoami", terminal([(r["key"], r["value"].format(**live)) for r in CFG["whoami"]]))
     write("papers", latest_papers(pubs))
-    write("contributions", contributions(cal))
 
     cards = []
     for f in CFG["featured"]:

@@ -61,9 +61,3 @@
 
 </details>
 <!-- AUTO:PUBLICATIONS:END -->
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-### 04 · Activity
-
-<img src="assets/contributions.svg" alt="Contribution graph for the last 12 months" width="100%">
